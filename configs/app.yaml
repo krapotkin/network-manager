@@ -1,0 +1,37 @@
+# Application Configuration
+
+app_name: "network-manager"
+host: "0.0.0.0"
+port: 8000
+debug: false
+
+# Email channel (optional)
+email:
+  enabled: false
+  consent_granted: false
+  
+  # IMAP (incoming)
+  imap_host: ""
+  imap_port: 993
+  imap_username: ""
+  imap_password: ""
+  imap_mailbox: "INBOX"
+  imap_use_ssl: true
+  
+  # SMTP (outgoing)
+  smtp_host: ""
+  smtp_port: 587
+  smtp_username: ""
+  smtp_password: ""
+  smtp_use_tls: true
+  smtp_use_ssl: false
+  from_address: ""
+  
+  # Behavior
+  auto_reply_enabled: true
+  poll_interval_seconds: 30
+  mark_seen: true
+  max_body_chars: 12000
+  subject_prefix: "Re: "
+  # Leave empty to allow any sender
+  allow_from: []

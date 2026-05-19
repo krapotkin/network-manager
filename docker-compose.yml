@@ -1,0 +1,25 @@
+version: "3.8"
+
+services:
+  network-manager:
+    build: .
+    container_name: network-manager
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    volumes:
+      # Config files (editable without rebuilding)
+      - ./configs:/app/configs:ro
+      # SSH keys for server access
+      - ./ssh-keys:/etc/network-manager/ssh:ro
+    environment:
+      - TZ=Europe/Moscow
+    networks:
+      - netmanager_net
+    # Allow binding to broadcast address for WoL
+    cap_add:
+      - NET_RAW
+
+networks:
+  netmanager_net:
+    driver: bridge

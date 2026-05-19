@@ -1,0 +1,21 @@
+# Server Configuration
+# Each server gets a unique name, hostname (IP or DNS), MAC address (for WoL), and SSH config.
+
+servers:
+  web-server:
+    hostname: "192.168.1.100"
+    mac: "AA:BB:CC:DD:EE:FF"
+    ssh:
+      username: "admin"
+      key_path: "/etc/network-manager/ssh/id_ed25519"
+      port: 22
+      timeout: 10
+
+  db-server:
+    hostname: "192.168.1.101"
+    mac: "11:22:33:44:55:66"
+    ssh:
+      username: "admin"
+      key_path: "/etc/network-manager/ssh/id_ed25519"
+      port: 22
+      timeout: 10
